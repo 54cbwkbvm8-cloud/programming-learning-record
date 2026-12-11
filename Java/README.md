@@ -12,10 +12,12 @@
 | [04_综合项目](04_综合项目/) | 6 | 成绩管理、校园人员管理与学习任务管理；含任务管理器的独立测试入口 |
 | [05_面向对象](05_面向对象/) | 3 | 类、对象、构造方法、引用、封装、私有字段、getter/setter、`this`、`static` 和对象传参 |
 | [06_Object方法与对象数组](06_Object方法与对象数组/) | 6 | `Object` 默认方法、`toString`、`equals`、`hashCode`、空指针异常、对象数组和对象录入 |
-| [07_数据结构](07_数据结构/) | 2 | 数组实现栈与括号匹配；数组实现循环队列、`head`/`tail` 取模回绕、`size` 判空满与空队异常 |
+| [07_数据结构](07_数据结构/) | 6 | 线性结构、双端队列、优先队列与小顶堆 |
 | [08_继承与多态](08_继承与多态/) | 9 | 继承、父类构造、方法重写、多态数组、向上/向下转型、`instanceof`、抽象类、接口、`default` 方法和多接口实现 |
-| [09_算法练习](09_算法练习/) | 8 | 评测风格算法题（二分、冒泡、插入排序、第 k 大、去重、频次）与字符串算法专题（单词倒序、异位词、最长连续段、文本分析与命令行参数） |
+| [09_算法练习](09_算法练习/) | 12 | 评测题、字符串算法、滑动窗口和前缀和 |
 | [10_常用类与异常](10_常用类与异常/) | 4 | String 核心 API、StringBuilder 与包装类缓存、Math/Arrays/LocalDate 工具类、异常处理与 `finally` 顺序、`-DcrashMode` 崩溃演示 |
+| [11_接口与集合](11_接口与集合/) | 10 | 集合、比较器、函数式接口、Lambda 及 Stream |
+| [12_文件IO](12_文件IO/) | 2 | UTF-8 文本读写、文件异常与学习日志 |
 
 当前只创建了有真实源码的目录。`03_方法与数组` 提供方法语义和入门算法，`09_算法练习` 用评测题与字符串算法专题独立练习查找、排序、序统计、去重、计数和字符串处理，`04_综合项目` 组合菜单与数组（24 号过程式、36 号面向对象重构、48 号继承多态的校园人员管理、56 号集合与异常版），`05_面向对象` 第一次正式引入类对象、构造方法、引用别名、封装和静态成员，`06_Object方法与对象数组` 继续进入 `Object` 通用方法、内容比较和对象数组，`07_数据结构` 用类封装栈与循环队列两种线性容器，`08_继承与多态` 用五组独立练习进入继承、重写、多态、抽象类和接口，`10_常用类与异常` 集中学习 JDK 常用类与异常机制。集合也可在 `11_接口与集合` 中单独练习；64 号学习任务管理器配有独立的自动测试入口，无需额外构建工具。
 
@@ -120,6 +122,18 @@
 [学习建议与运行命令](04_综合项目/64_2026-12-07_Java学习任务管理器_简介与学习建议.md) · [主程序](04_综合项目/StudyTaskManager.java) · [测试程序](04_综合项目/StudyTaskManagerTest.java)
 
 先用 57、59 号复习集合去重与比较器，再观察 64 号如何把任务查询、状态变更与排序组合在同一个程序。测试入口与主程序一起编译、分别运行。
+
+### JavaSE 进阶：Lambda、Stream、堆、区间算法与文件 I/O
+
+| 编号 | 练习 | 源码 |
+| --- | --- | --- |
+| 65 | [函数式接口与Lambda](11_接口与集合/65_2026-12-11_Java函数式接口与Lambda_简介与学习建议.md) | [Rule.java](11_接口与集合/Rule.java)、[RulePractice.java](11_接口与集合/RulePractice.java)、[LambdaPractice.java](11_接口与集合/LambdaPractice.java)、[MethodReferencePractice.java](11_接口与集合/MethodReferencePractice.java) |
+| 66 | [Stream流水线与分组统计](11_接口与集合/66_2026-12-11_JavaStream流水线与分组统计_简介与学习建议.md) | [StreamPipeline.java](11_接口与集合/StreamPipeline.java)、[StreamStats.java](11_接口与集合/StreamStats.java)、[GroupReport.java](11_接口与集合/GroupReport.java) |
+| 67 | [优先队列与小顶堆](07_数据结构/67_2026-12-11_Java优先队列与小顶堆_简介与学习建议.md) | [PriorityQueuePractice.java](07_数据结构/PriorityQueuePractice.java)、[KthLargestHeap.java](07_数据结构/KthLargestHeap.java) |
+| 68 | [固定滑动窗口与前缀和](09_算法练习/68_2026-12-11_Java固定滑动窗口与前缀和_简介与学习建议.md) | [MaxFixedWindowSum.java](09_算法练习/MaxFixedWindowSum.java)、[PrefixRangeSum.java](09_算法练习/PrefixRangeSum.java) |
+| 69 | [UTF8文件读写与学习日志](12_文件IO/69_2026-12-11_JavaUTF8文件读写与学习日志_简介与学习建议.md) | [FileRoundTrip.java](12_文件IO/FileRoundTrip.java)、[StudyLogReader.java](12_文件IO/StudyLogReader.java) |
+
+先学函数式接口和 Lambda，再读 Stream；堆和区间算法分开练，最后用 UTF-8 文件处理串起数据练习。
 
 ## Java 文件名规则
 
