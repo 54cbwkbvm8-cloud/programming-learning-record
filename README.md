@@ -128,9 +128,9 @@
 | `Java/09_算法练习` | 12 | 评测题、字符串算法、滑动窗口和前缀和 |
 | `Java/10_常用类与异常` | 4 | String 核心 API、StringBuilder 与包装类缓存、Math / Arrays / LocalDate 工具类、异常处理与 `finally` 顺序（含 `-DcrashMode` 崩溃演示） |
 | `Java/11_接口与集合` | 10 | 集合、比较器、函数式接口、Lambda 及 Stream |
-| `Java/12_文件IO` | 2 | UTF-8 文本读写、文件异常与学习日志 |
+| `Java/12_文件IO` | 3 | UTF-8 文本读写、日志校验、分类汇总与报告 |
 
-JavaSE 进阶的 Lambda、Stream、堆、滑动窗口、前缀和与文件 I/O 见 [Java 新练习](Java/README.md#javase-进阶lambdastream堆区间算法与文件-io)。
+JavaSE 进阶的 Lambda、Stream、堆、滑动窗口、前缀和与文件 I/O 见 [Java 新练习](Java/README.md#javase-进阶lambdastream堆区间算法与文件-io)，也可直接进入 [学习日志分析器](Java/12_文件IO/70_2026-12-13_Java学习日志分析器_简介与学习建议.md)。
 
 Java 源码保留合法类名，不强行套用 C/Python 的编号前缀。阅读顺序、文件名规则和运行命令见 [Java 分类导航](Java/README.md)，系统知识见 [Java 学习指南](docs/Java学习指南.md)。
 
