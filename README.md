@@ -123,14 +123,17 @@
 | `Java/04_综合项目` | 6 | 菜单循环、多方法分工、输入校验、学号查找、统计和排序；24 号用平行数组，36 号用 `Student` 对象、`StudentManager` 和菜单类重构，48 号用继承多态管理学生、教师和普通人员，56 号用 `List` 集合加异常校验重写校园人员管理；64 号用 `LinkedHashMap` 管理学习任务，并配套自动测试 |
 | `Java/05_面向对象` | 3 | 类、对象、构造方法、引用、私有字段、封装、`this`、`static` 和对象传参 |
 | `Java/06_Object方法与对象数组` | 6 | `Object` 默认方法、`toString`、`equals`、`hashCode`、空指针异常、对象数组和对象录入 |
-| `Java/07_数据结构` | 6 | 线性结构、双端队列、优先队列与小顶堆 |
+| `Java/07_数据结构` | 10 | 线性结构、双端队列、优先队列、小顶堆与二叉树遍历 |
 | `Java/08_继承与多态` | 9 | 继承、父类构造、方法重写、多态数组、向上/向下转型、`instanceof`、类型转换异常、抽象类、接口、`default` 方法与多接口实现；五组同名类分目录编译 |
 | `Java/09_算法练习` | 12 | 评测题、字符串算法、滑动窗口和前缀和 |
-| `Java/10_常用类与异常` | 4 | String 核心 API、StringBuilder 与包装类缓存、Math / Arrays / LocalDate 工具类、异常处理与 `finally` 顺序（含 `-DcrashMode` 崩溃演示） |
+| `Java/10_常用类与异常` | 5 | String 核心 API、StringBuilder 与包装类缓存、Math / Arrays / LocalDate 工具类、异常处理与 `finally` 顺序（含 `-DcrashMode` 崩溃演示）；公开方法反射 |
 | `Java/11_接口与集合` | 10 | 集合、比较器、函数式接口、Lambda 及 Stream |
 | `Java/12_文件IO` | 3 | UTF-8 文本读写、日志校验、分类汇总与报告 |
+| `Java/13_多线程与并发` | 6 | 线程生命周期、竞争、线程池、Future 及并发日志汇总 |
 
 JavaSE 进阶的 Lambda、Stream、堆、滑动窗口、前缀和与文件 I/O 见 [Java 新练习](Java/README.md#javase-进阶lambdastream堆区间算法与文件-io)，也可直接进入 [学习日志分析器](Java/12_文件IO/70_2026-12-13_Java学习日志分析器_简介与学习建议.md)。
+
+新增专题见 [二叉树、反射与并发练习](Java/README.md#java-二叉树反射与并发练习)。
 
 Java 源码保留合法类名，不强行套用 C/Python 的编号前缀。阅读顺序、文件名规则和运行命令见 [Java 分类导航](Java/README.md)，系统知识见 [Java 学习指南](docs/Java学习指南.md)。
 
