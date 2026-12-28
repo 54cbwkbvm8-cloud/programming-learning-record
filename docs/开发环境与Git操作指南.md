@@ -9,9 +9,11 @@
 | Python 3 | 必需 | 运行仓库中的 Python 脚本 |
 | C 编译器 | 必需 | 编译 C17 程序，本机可用 `clang` |
 | JDK | Java 学习时必需 | 提供 `javac` 与 `java`，运行 Java 源码 |
+| SQLite 3 | SQL 学习时必需 | macOS 自带 `sqlite3`，用于在隔离内存库中运行标准 SQL 与 SQLite 脚本 |
+| MySQL / PostgreSQL | SQL 进阶按需 | 验证专属方言脚本（如 `START TRANSACTION`、严格分组模式）；须使用独立本地测试库 |
 | 终端 | 必需 | 进入目录、运行程序、执行 Git |
 | Git | 必需 | 检查差异、提交和同步仓库 |
-| VS Code | 推荐 | 阅读代码、终端运行、调试 C/Python/Java |
+| VS Code / DBeaver | 推荐 | 阅读代码、终端运行、调试程序及按需查看本地测试表 |
 | NumPy、Matplotlib | 特定场景 | 运行 3D 莲花可视化项目 |
 
 ## macOS 环境检查
@@ -23,11 +25,12 @@ python3 --version
 clang --version
 java -version
 javac -version
+sqlite3 --version
 git --version
 xcode-select -p
 ```
 
-检查结果应包含 Python 版本、Apple clang 版本、Git 版本和命令行工具目录。
+检查结果应包含 Python 版本、Apple clang 版本、SQLite 版本、Git 版本和命令行工具目录。
 
 本文档编写时，在本机实际观察到：
 
@@ -36,6 +39,7 @@ Python 3.14.7
 Apple clang 21.0.0
 openjdk version "21.0.13" 2026-10-20 LTS
 javac 21.0.13
+sqlite3 3.54.0
 git version 2.54.0 (Apple Git-157)
 macOS 27.0.1
 ```
@@ -465,6 +469,43 @@ python3 -m pdb "Python/01_基础语法/01_2026-08-23_输出偶数.py"
 - 输入非法数据验证校验分支。
 - 从最小可运行片段开始缩小问题。
 
+## 使用 SQLite 与数据库脚本
+
+### 是否必需
+
+学习仓库中的 `SQL/` 脚本需要数据库运行环境。macOS 默认自带命令行工具 `sqlite3`，且 Python 3 内置 `sqlite3` 标准库，零安装即可在内存隔离库中完成学习与回归测试。
+
+验证：
+
+```bash
+sqlite3 --version
+which sqlite3
+```
+
+### 在隔离内存库中运行 SQL 脚本（推荐）
+
+始终优先使用 `:memory:` 内存库或 `/tmp/` 下的临时数据库文件，**严禁直接连接个人真实数据库，也不要在仓库目录内生成临时 `.db` / `.sqlite` 文件**：
+
+```bash
+cd "SQL/10_综合项目与建库脚本/01_2026-12-28_学习日志SQL建库查询事务与自动验证"
+
+# 串联建表初始化与查询脚本，并开启外键约束检查
+{ echo "PRAGMA foreign_keys = ON;"; cat 01_seed.sql 06_report.sql; } | sqlite3 -header -column :memory:
+
+# 运行 SQLite 事务回滚演示
+{ echo "PRAGMA foreign_keys = ON;"; cat 01_seed.sql 04_rollback_sqlite.sql; } | sqlite3 -header -column :memory:
+
+# 运行 Python + SQLite 自动回归验证（预期输出 4/4）
+python3 check_report.py
+```
+
+### SQL 常见报错排错
+
+- **`near "START": syntax error`**：说明你在 SQLite 中执行了 MySQL / 标准 SQL 专属的 `START TRANSACTION;`（例如 `04_rollback.sql`）。在 SQLite 下请改跑对应的 `04_rollback_sqlite.sql`（使用 `BEGIN;`）。
+- **`FOREIGN KEY constraint failed` 或未拦截非法外键**：SQLite 默认关闭外键检查，须在每个新会话开头执行 `PRAGMA foreign_keys = ON;`；删表必须先删子表再删父表，建表与插入则先父表后子表。
+- **`syntax error` 紧跟在 `ORDER BY` 或 `HAVING` 前**：多半是在前一行 `WHERE` 或 `GROUP BY` 末尾误加了分号 `;` 截断了语句。
+- **MySQL 报注释语法错误**：MySQL 要求单行注释 `-- ` 后面必须跟一个空格，写成 `--注释` 会报错。
+
 ## 安装 VS Code
 
 ### 是否必需
@@ -569,6 +610,7 @@ GitHub 基础操作官方文档：[GitHub Hello World](https://docs.github.com/e
 python3 -m py_compile <修改过的 Python 文件>
 clang -std=c17 -Wall -Wextra -Wpedantic -fsyntax-only <修改过的 C 文件>
 javac -encoding UTF-8 -Xlint:all -d <临时目录> <修改过的 Java 文件>
+sqlite3 :memory: < <独立或串联后的 SQLite 兼容 SQL 脚本>
 git status
 git diff --check
 git diff --cached --stat
@@ -660,4 +702,8 @@ javac -encoding UTF-8 ...
 - 2026-11-21 新增的八份 Java 继承与多态源码已在 OpenJDK 21.0.13 下分组通过 `-Xlint:all -Werror` 编译。38 号和 `PolymorphismDemo` 已实际正常运行；`CastErrorDemo` 按设计抛出 `ClassCastException`、退出码 1；40、41 号没有 `main`，未宣称运行验证。
 - 2026-11-21 新增的第二批 Java 源码（42～48 号共九份，含修正版）已在 OpenJDK 21.0.13 下分组通过 `-Xlint:all -Werror` 编译：P1～P4、`P5_FrequencyFixed`、`AbstractAndInterface` 均已实际运行，输出与简介记录一致；`P5_Frequency.java`（原始版）按预期编译失败并保留报错记录；`CampusManager` 完成综合运行测试（重名查找、按年龄排序、多态显示、非法菜单/年龄/类型、容量上限、EOF 退出），源码字节与上传附件一致。
 - 2026-11-27 新增的八份 Java（49～56 号）与一份 C（C/12 的 49 号）已全部严格编译（Java 用 `-Xlint:all -Werror`，C 用 `-std=c17 -Wall -Wextra -Wpedantic`）。`MyQueue`、`StringLesson`、`BuilderLesson`、`CommonClasses`、`StringAlgorithms`、`TextAnalyzer`、`ExceptionDemo`（含 `-DcrashMode=1/2/3` 三种崩溃模式与未知模式 9）、`CampusPersonManager`（含非法输入、空列表、EOF）均已实际运行；C 链式栈 16/16 项通过，ASan/UBSan 无输出，`leaks` 结果为 `0 leaks for 0 total leaked bytes`。源码字节与上传附件一致。
+- 2026-12-28 新增 Java 81 号 `BstFloor.java` 与首次新建的 `SQL/` 学习日志双表综合套件（9 份 `.sql` + `check_report.py`）：
+  - `Java/07_数据结构/BstFloor.java` 已在 OpenJDK 21.0.13 下通过 `-Xlint:all -Werror` 严格编译并运行，同时完成空树、极值与单链树边界验证；
+  - SQLite / 标准 SQL 兼容的 8 份脚本（`01_seed.sql`、`02_detail.sql`、`02_detail_strict.sql`、`03_group.sql`、`03_group_compare.sql`、`04_rollback_sqlite.sql`、`05_join.sql`、`06_report.sql`）均已在 macOS SQLite 3.54.0 `:memory:` 隔离内存库中通过语法、约束、边界与双段一致性实测；`check_report.py` 在 Python 3.14.7 下 `4/4` 全部通过；
+  - `04_rollback.sql`（MySQL / 标准 SQL `START TRANSACTION` 方言版）因本机 MySQL 需独立账号密码认证未连接，仅完成静态语法审查、事务边界修复及等效逻辑核对，未在真实 MySQL 实例上实测；Windows 与 Linux 平台未复测。
 - VS Code 扩展安装命令和可视化依赖安装未在本文档更新时重新执行，使用前应根据本机状态验证。

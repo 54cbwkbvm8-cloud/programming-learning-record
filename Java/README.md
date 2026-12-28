@@ -12,7 +12,7 @@
 | [04_综合项目](04_综合项目/) | 6 | 成绩管理、校园人员管理与学习任务管理；含任务管理器的独立测试入口 |
 | [05_面向对象](05_面向对象/) | 3 | 类、对象、构造方法、引用、封装、私有字段、getter/setter、`this`、`static` 和对象传参 |
 | [06_Object方法与对象数组](06_Object方法与对象数组/) | 6 | `Object` 默认方法、`toString`、`equals`、`hashCode`、空指针异常、对象数组和对象录入 |
-| [07_数据结构](07_数据结构/) | 10 | 线性结构、双端队列、优先队列、小顶堆与二叉树遍历 |
+| [07_数据结构](07_数据结构/) | 11 | 线性结构、双端队列、优先队列、小顶堆、二叉树遍历与二叉搜索树上下界 |
 | [08_继承与多态](08_继承与多态/) | 9 | 继承、父类构造、方法重写、多态数组、向上/向下转型、`instanceof`、抽象类、接口、`default` 方法和多接口实现 |
 | [09_算法练习](09_算法练习/) | 12 | 评测题、字符串算法、滑动窗口和前缀和 |
 | [10_常用类与异常](10_常用类与异常/) | 5 | String 核心 API、StringBuilder 与包装类缓存、Math/Arrays/LocalDate 工具类、异常处理与 `finally` 顺序、`-DcrashMode` 崩溃演示；公开方法反射 |
@@ -524,6 +524,15 @@ printf '1\n张三\n20\n2\n张三\n0\n' | java -cp "$java_dir" CampusPersonManage
 | 78 | [`FutureResults.java`](13_多线程与并发/FutureResults.java) | [简介与学习建议](13_多线程与并发/78_2026-12-21_JavaFuture结果与任务异常_简介与学习建议.md) | 用 Future 取回结果，把任务异常与等待线程中断分开 |
 | 79 | [`TreeMetrics.java`](13_多线程与并发/TreeMetrics.java) | [简介与学习建议](13_多线程与并发/79_2026-12-21_JavaFuture异常类型与消息对照_简介与学习建议.md) | 对照另一种异常输出，保留历史类名 |
 | 80 | [`ConcurrentLogAnalyzer.java`](13_多线程与并发/ConcurrentLogAnalyzer.java) | [简介与学习建议](13_多线程与并发/80_2026-12-21_Java线程池并发日志汇总_简介与学习建议.md) · [零基础教程](13_多线程与并发/80_2026-12-21_Java线程池并发日志汇总_零基础教程.md) | 并发逐行读取整数日志，按提交顺序汇总 |
+| 81 | [`BstFloor.java`](07_数据结构/BstFloor.java) | [简介与学习建议](07_数据结构/81_2026-12-28_Java二叉搜索树查找与上下界_简介与学习建议.md) · [零基础教程](07_数据结构/81_2026-12-28_Java二叉搜索树查找与上下界_零基础教程.md) | 利用 BST 左小右大性质实现 `contains`、`floor` 下界与 `ceiling` 上界查找 |
+
+运行 81 号二叉搜索树练习（内含静态内部类 `BstFloor$Node`，不与同目录顶层 `Node.java` 冲突，可单独编译）：
+
+```bash
+java_dir=$(mktemp -d /tmp/java-bst.XXXXXX)
+javac -encoding UTF-8 -Xlint:all -Werror -d "$java_dir" "Java/07_数据结构/BstFloor.java"
+java -cp "$java_dir" BstFloor
+```
 
 ## 维护规则
 
